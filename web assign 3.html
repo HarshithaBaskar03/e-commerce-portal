@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mini E-Commerce Portal</title>
+  <style>
+    :root{--accent:#0b74de;--muted:#666;--card:#fff;--bg:#f4f6fb}
+    body{font-family:Inter, system-ui, Arial, sans-serif;margin:0;background:var(--bg);color:#111}
+    header{background:#fff;box-shadow:0 2px 6px rgba(20,20,20,0.06);position:sticky;top:0;z-index:50}
+    .container{max-width:1100px;margin:0 auto;padding:18px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand h1{font-size:20px;margin:0;color:var(--accent)}
+    nav ul{list-style:none;display:flex;gap:12px;margin:0;padding:0}
+    nav a{display:inline-block;padding:8px 12px;border-radius:8px;text-decoration:none;color:var(--muted)}
+    nav a.active, nav a:hover{background:#eef6ff;color:var(--accent)}
+    main{padding:26px 12px}
+    .grid{display:grid;grid-template-columns:1fr 340px;gap:18px}
+    .card{background:var(--card);border-radius:12px;padding:16px;box-shadow:0 1px 4px rgba(10,10,10,0.04)}
+    .hero{display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .products{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+    .product{border-radius:10px;padding:12px;text-align:left}
+    .product img{width:100%;height:120px;object-fit:cover;border-radius:8px}
+    form .row{display:flex;gap:10px}
+    label{display:block;font-size:13px;margin-bottom:6px;color:var(--muted)}
+    input,textarea,select{width:100%;padding:10px;border-radius:8px;border:1px solid #e3e7ef;background:#fff}
+    button{background:var(--accent);color:#fff;padding:10px 14px;border:none;border-radius:8px;cursor:pointer}
+    .muted{color:var(--muted);font-size:13px}
+    .small{font-size:13px}
+    ul.list{padding-left:16px}
+    .list li{margin-bottom:8px}
+    .section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+    .error{color:#b00020;font-size:13px}
+    .success{color:green;font-size:13px}
+    @media(max-width:900px){.grid{grid-template-columns:1fr}.container{padding:12px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center">
+      <div class="brand">
+        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='36' height='36'><rect rx='6' width='36' height='36' fill='%230b74de'/><text x='50%' y='58%' font-size='16' text-anchor='middle' fill='white' font-family='Arial' font-weight='700'>E</text></svg>" alt="logo" style="width:36px;height:36px"/>
+        <h1>ShopEase</h1>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#home" class="nav-link active" data-target="home">Home</a></li>
+          <li><a href="#products" class="nav-link" data-target="products">Product Items</a></li>
+          <li><a href="#contact" class="nav-link" data-target="contact">Contact Us</a></li>
+          <li><a href="#about" class="nav-link" data-target="about">About Us</a></li>
+          <li><a href="#account" class="nav-link" data-target="account">Account</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="home" class="card section">
+      <div class="hero">
+        <div>
+          <h2>Welcome to ShopEase</h2>
+          <p class="muted">A minimal e-commerce demo — browse products, create an account, add to wishlist, view orders, leave reviews, and contact customer care.</p>
+        </div>
+        <div>
+          <button id="open-login">Login</button>
+          <button id="open-register" style="background:#fff;color:var(--accent);border:1px solid #d6e8ff;margin-left:8px">Register</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:16px">
+      <section>
+        <div id="products" class="card">
+          <div class="section-title"><h3>Product Items</h3><span class="muted">Click add to wishlist or buy</span></div>
+          <div class="products" id="product-list">
+            <!-- products injected by JS -->
+          </div>
+        </div>
+
+        <div id="reviews" class="card" style="margin-top:14px">
+          <div class="section-title"><h3>Comments & Reviews</h3></div>
+          <div id="reviews-list" class="muted small">No reviews yet.</div>
+          <hr style="margin:10px 0"/>
+          <form id="review-form">
+            <label for="review-name">Your name</label>
+            <input id="review-name" required />
+            <label for="review-text">Your review</label>
+            <textarea id="review-text" rows="3" required></textarea>
+            <div style="margin-top:10px;display:flex;gap:8px;align-items:center">
+              <select id="review-rating" required>
+                <option value="">Rating</option>
+                <option value="5">5 - Excellent</option>
+                <option value="4">4 - Good</option>
+                <option value="3">3 - Okay</option>
+                <option value="2">2 - Bad</option>
+                <option value="1">1 - Terrible</option>
+              </select>
+              <button type="submit">Post review</button>
+            </div>
+            <div id="review-msg" class="small"></div>
+          </form>
+        </div>
+      </section>
+
+      <aside>
+        <div class="card" id="account" style="position:sticky;top:86px">
+          <h3>Account & Actions</h3>
+          <div id="account-area" class="muted small">
+            <p id="signed-in-as">Not signed in</p>
+            <button id="signout-btn" style="display:none;background:#fff;color:var(--accent);border:1px solid #d6e8ff">Sign out</button>
+          </div>
+          <hr style="margin:10px 0"/>
+          <div>
+            <h4>Wishlist</h4>
+            <ul id="wishlist" class="list muted small"></ul>
+          </div>
+          <div style="margin-top:10px">
+            <h4>Orders</h4>
+            <ul id="orders" class="list muted small"></ul>
+          </div>
+          <div style="margin-top:10px">
+            <h4>Customer Care</h4>
+            <p class="small">Email: support@shopease.example<br/>Phone: +91-90000-00000</p>
+            <button id="open-report" style="margin-top:8px;background:#fff;color:var(--accent);border:1px solid #d6e8ff">Report an issue</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <div id="contact" class="card" style="margin-top:18px">
+      <h3>Contact Us</h3>
+      <p class="muted">Send a message to our team and we'll get back to you within 24–48 hours (demo).</p>
+      <form id="contact-form">
+        <label for="contact-name">Name</label>
+        <input id="contact-name" required />
+        <label for="contact-email">Email</label>
+        <input id="contact-email" type="email" required />
+        <label for="contact-message">Message</label>
+        <textarea id="contact-message" rows="4" required></textarea>
+        <div style="margin-top:8px"><button type="submit">Send message</button></div>
+        <div id="contact-msg" class="small"></div>
+      </form>
+    </div>
+
+    <div id="about" class="card" style="margin-top:14px">
+      <h3>About Us</h3>
+      <p class="muted">This is a sample e-commerce portal created for learning purposes. It demonstrates navigation, form validation, and client-side data handling (localStorage).</p>
+    </div>
+
+    <!-- Hidden modals / forms for registration and login -->
+    <div id="modal" style="position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.35);z-index:200">
+      <div class="card" style="width:420px;max-width:95%">
+        <div id="modal-content"></div>
+      </div>
+    </div>
+
+    <!-- Report modal -->
+    <div id="report-modal" style="position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.35);z-index:210">
+      <div class="card" style="width:520px;max-width:95%">
+        <h3>Report an issue</h3>
+        <form id="report-form">
+          <label for="report-type">Type</label>
+          <select id="report-type" required>
+            <option value="">Choose</option>
+            <option value="order">Order problem</option>
+            <option value="product">Product issue</option>
+            <option value="payment">Payment</option>
+            <option value="other">Other</option>
+          </select>
+          <label for="report-desc">Description</label>
+          <textarea id="report-desc" rows="4" required></textarea>
+          <div style="display:flex;gap:8px;margin-top:10px;justify-content:flex-end">
+            <button type="button" id="close-report">Cancel</button>
+            <button type="submit">Send report</button>
+          </div>
+          <div id="report-msg" class="small"></div>
+        </form>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    // --- sample product data ---
+    const PRODUCTS = [
+      {id:1,name:'Wireless Headphones',price:1999, img:'https://picsum.photos/seed/headphone/400/300'},
+      {id:2,name:'Smart Watch',price:2999, img:'https://picsum.photos/seed/watch/400/300'},
+      {id:3,name:'Backpack',price:1499, img:'https://picsum.photos/seed/backpack/400/300'},
+      {id:4,name:'Coffee Maker',price:2499, img:'https://picsum.photos/seed/coffee/400/300'},
+      {id:5,name:'Sunglasses',price:799, img:'https://picsum.photos/seed/sunglasses/400/300'},
+      {id:6,name:'Running Shoes',price:3499,img:'https://picsum.photos/seed/shoes/400/300'}
+    ];
+
+    // --- helpers for localStorage persistence ---
+    function storageGet(key, fallback) {
+      try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch(e){return fallback}
+    }
+    function storageSet(key, value){ localStorage.setItem(key, JSON.stringify(value)); }
+
+    // initialize state
+    let users = storageGet('se_users', []);
+    let session = storageGet('se_session', null); // {email}
+    let wishlist = storageGet('se_wishlist', []);
+    let orders = storageGet('se_orders', []);
+    let reviews = storageGet('se_reviews', []);
+
+    // --- render products ---
+    const productListEl = document.getElementById('product-list');
+    function renderProducts(){
+      productListEl.innerHTML = '';
+      PRODUCTS.forEach(p=>{
+        const div = document.createElement('div'); div.className='product card';
+        div.innerHTML = `
+          <img src="${p.img}" alt="${p.name}" />
+          <h4>${p.name}</h4>
+          <p class="muted">₹ ${p.price}</p>
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <button data-id="${p.id}" class="add-wishlist">Add to wishlist</button>
+            <button data-id="${p.id}" class="buy">Buy</button>
+          </div>`;
+        productListEl.appendChild(div);
+      });
+    }
+
+    // --- wishlist & orders rendering ---
+    function renderWishlist(){
+      const el = document.getElementById('wishlist'); el.innerHTML='';
+      if(!wishlist.length) return el.innerHTML = '<li class="muted small">No items</li>';
+      wishlist.forEach(id=>{
+        const p = PRODUCTS.find(x=>x.id===id);
+        const li = document.createElement('li'); li.innerHTML = `${p.name} <button data-id="${id}" class="remove-wish" style="margin-left:8px;background:#fff;color:var(--accent);border:1px solid #d6e8ff">Remove</button>`; el.appendChild(li);
+      })
+    }
+    function renderOrders(){
+      const el = document.getElementById('orders'); el.innerHTML='';
+      if(!orders.length) return el.innerHTML = '<li class="muted small">No orders placed</li>';
+      orders.forEach(o=>{
+        const p = PRODUCTS.find(x=>x.id===o.productId);
+        const li = document.createElement('li'); li.innerHTML = `Order #${o.id} — ${p.name} — ${o.status}`; el.appendChild(li);
+      })
+    }
+
+    // --- reviews ---
+    function renderReviews(){
+      const el = document.getElementById('reviews-list');
+      if(!reviews.length) return el.innerHTML = '<p class="muted small">No reviews yet.</p>';
+      el.innerHTML = reviews.map(r=>`<div class="card" style="margin-bottom:8px;padding:10px"><strong>${escapeHtml(r.name)}</strong> — <span class="muted">${r.rating}★</span><p>${escapeHtml(r.text)}</p></div>`).join('');
+    }
+
+    // helpers
+    function escapeHtml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+    // init render
+    renderProducts(); renderWishlist(); renderOrders(); renderReviews(); updateAccountUI();
+
+    // --- product actions ---
+    document.body.addEventListener('click', (e)=>{
+      if(e.target.matches('.add-wishlist')){
+        const id = Number(e.target.dataset.id);
+        if(!session){ alert('Please log in to add to wishlist (demo).'); return }
+        if(!wishlist.includes(id)){ wishlist.push(id); storageSet('se_wishlist', wishlist); renderWishlist(); }
+      }
+      if(e.target.matches('.remove-wish')){
+        const id = Number(e.target.dataset.id); wishlist = wishlist.filter(x=>x!==id); storageSet('se_wishlist', wishlist); renderWishlist();
+      }
+      if(e.target.matches('.buy')){
+        const id = Number(e.target.dataset.id);
+        if(!session){ alert('Please log in to place orders (demo).'); return }
+        const newOrder = {id:Date.now(), productId:id, status:'Processing'}; orders.push(newOrder); storageSet('se_orders', orders); renderOrders(); alert('Order placed (demo): Order #' + newOrder.id);
+      }
+    });
+
+    // --- review form ---
+    document.getElementById('review-form').addEventListener('submit', (ev)=>{
+      ev.preventDefault();
+      const name = document.getElementById('review-name').value.trim();
+      const text = document.getElementById('review-text').value.trim();
+      const rating = document.getElementById('review-rating').value;
+      if(!name||!text||!rating){ document.getElementById('review-msg').textContent='Please fill in all review fields.'; return }
+      reviews.unshift({name,text,rating}); storageSet('se_reviews', reviews); renderReviews(); document.getElementById('review-msg').textContent='Review posted!'; ev.target.reset();
+    });
+
+    // --- contact form ---
+    document.getElementById('contact-form').addEventListener('submit', (ev)=>{
+      ev.preventDefault();
+      const name = document.getElementById('contact-name').value.trim();
+      const email = document.getElementById('contact-email').value.trim();
+      const msg = document.getElementById('contact-message').value.trim();
+      if(!name||!email||!msg){ document.getElementById('contact-msg').textContent='Please fill all fields.'; return }
+      document.getElementById('contact-msg').textContent='Message sent (demo). Thank you!'; ev.target.reset();
+    });
+
+    // --- modal handling for register/login ---
+    const modal = document.getElementById('modal'); const modalContent = document.getElementById('modal-content');
+    document.getElementById('open-register').addEventListener('click', ()=>openModal(renderRegisterForm));
+    document.getElementById('open-login').addEventListener('click', ()=>openModal(renderLoginForm));
+    function openModal(renderFn){ modalContent.innerHTML=''; modal.style.display='flex'; renderFn(); }
+    modal.addEventListener('click',(e)=>{ if(e.target===modal) closeModal(); });
+    function closeModal(){ modal.style.display='none'; modalContent.innerHTML=''; }
+
+    // --- registration form and validation ---
+    function renderRegisterForm(){
+      modalContent.innerHTML = `
+        <h3>Create account</h3>
+        <form id="register-form">
+          <label for="reg-name">Full name</label>
+          <input id="reg-name" required />
+          <label for="reg-email">Email</label>
+          <input id="reg-email" type="email" required />
+          <label for="reg-password">Password</label>
+          <input id="reg-password" type="password" required />
+          <label for="reg-password2">Confirm password</label>
+          <input id="reg-password2" type="password" required />
+          <div style="display:flex;gap:8px;margin-top:10px;justify-content:flex-end">
+            <button type="button" id="reg-cancel">Cancel</button>
+            <button type="submit">Register</button>
+          </div>
+          <div id="reg-msg" class="small"></div>
+        </form>`;
+      document.getElementById('reg-cancel').addEventListener('click', closeModal);
+      document.getElementById('register-form').addEventListener('submit', (ev)=>{
+        ev.preventDefault();
+        const name = document.getElementById('reg-name').value.trim();
+        const email = document.getElementById('reg-email').value.trim().toLowerCase();
+        const pw = document.getElementById('reg-password').value;
+        const pw2 = document.getElementById('reg-password2').value;
+        const msgEl = document.getElementById('reg-msg'); msgEl.textContent='';
+        // validations
+        if(!name || !email || !pw || !pw2){ msgEl.textContent='Please fill all fields.'; return }
+        if(!/^\S+@\S+\.\S+$/.test(email)){ msgEl.textContent='Enter a valid email address.'; return }
+        if(pw.length < 6){ msgEl.textContent='Password must be at least 6 characters.'; return }
+        if(pw !== pw2){ msgEl.textContent='Passwords do not match.'; return }
+        if(users.some(u=>u.email===email)){ msgEl.textContent='An account with that email already exists.'; return }
+        // store user (demo) - passwords stored in plaintext here for demo only — DO NOT DO THIS IN PRODUCTION
+        users.push({name,email,password:pw}); storageSet('se_users', users); msgEl.textContent='Registration successful! You may now log in.'; ev.target.reset();
+      });
+    }
+
+    // --- login form and validation ---
+    function renderLoginForm(){
+      modalContent.innerHTML = `
+        <h3>Sign in</h3>
+        <form id="login-form">
+          <label for="login-email">Email</label>
+          <input id="login-email" type="email" required />
+          <label for="login-password">Password</label>
+          <input id="login-password" type="password" required />
+          <div style="display:flex;gap:8px;margin-top:10px;justify-content:flex-end">
+            <button type="button" id="login-cancel">Cancel</button>
+            <button type="submit">Login</button>
+          </div>
+          <div id="login-msg" class="small"></div>
+        </form>`;
+      document.getElementById('login-cancel').addEventListener('click', closeModal);
+      document.getElementById('login-form').addEventListener('submit', (ev)=>{
+        ev.preventDefault();
+        const email = document.getElementById('login-email').value.trim().toLowerCase();
+        const pw = document.getElementById('login-password').value;
+        const msgEl = document.getElementById('login-msg'); msgEl.textContent='';
+        const user = users.find(u=>u.email===email && u.password===pw);
+        if(!user){ msgEl.textContent='Invalid email or password.'; return }
+        session = {email:user.email,name:user.name}; storageSet('se_session', session); updateAccountUI(); msgEl.textContent='Signed in!'; setTimeout(()=>{ closeModal(); },600);
+      });
+    }
+
+    function updateAccountUI(){
+      const area = document.getElementById('signed-in-as');
+      const signoutBtn = document.getElementById('signout-btn');
+      if(session){ area.innerHTML = `Signed in as <strong>${escapeHtml(session.name)}</strong> <div class="muted small">${session.email}</div>`; signoutBtn.style.display='inline-block'; }
+      else{ area.textContent = 'Not signed in'; signoutBtn.style.display='none'; }
+    }
+    document.getElementById('signout-btn').addEventListener('click', ()=>{ session = null; storageSet('se_session', null); updateAccountUI(); });
+
+    // --- reporting modal ---
+    document.getElementById('open-report').addEventListener('click', ()=>{ document.getElementById('report-modal').style.display='flex'; });
+    document.getElementById('close-report').addEventListener('click', ()=>{ document.getElementById('report-modal').style.display='none'; });
+    document.getElementById('report-form').addEventListener('submit',(ev)=>{
+      ev.preventDefault(); document.getElementById('report-msg').textContent='Report submitted (demo). Thank you!'; ev.target.reset(); setTimeout(()=>{ document.getElementById('report-modal').style.display='none'; },800);
+    });
+
+    // --- navigation link highlight and scrolling ---
+    document.querySelectorAll('.nav-link').forEach(a=>{
+      a.addEventListener('click', (ev)=>{
+        ev.preventDefault(); document.querySelectorAll('.nav-link').forEach(x=>x.classList.remove('active')); a.classList.add('active');
+        const t = document.getElementById(a.dataset.target); if(t){ t.scrollIntoView({behavior:'smooth',block:'start'}); }
+      });
+    });
+
+    // --- small accessibility: ESC closes modals ---
+    document.addEventListener('keydown', (ev)=>{ if(ev.key==='Escape'){ closeModal(); document.getElementById('report-modal').style.display='none'; } });
+
+    // --- simple client-side checks for registration/login forms exist in modal; also show validation messages ---
+
+    // --- accessibility: avoid XSS when inserting user content (we escaped above) ---
+
+    // --- end ---
+  </script>
+</body>
+</html>
